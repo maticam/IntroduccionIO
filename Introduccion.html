@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IO · Sesión 1 | Ing. Verónica Núñez Butrón</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#1B4F72;--azul2:#2E86C1;--azul-cl:#D6EAF8;--teal:#117A65;--teal2:#17A589;--teal-cl:#D1F2EB;--amb:#E67E22;--amb2:#F39C12;--tinta:#26374A;--gris:#5D6D7E;--caja:#F4F9FD;--rojo:#C0392B;}
+.reveal{font-family:'Lato',sans-serif;font-size:30px;color:var(--tinta);}
+.reveal .slides{text-align:left;}
+.reveal h1{font-family:'Montserrat';font-weight:800;color:var(--azul);text-transform:none;letter-spacing:-.5px;font-size:2em;}
+.reveal h2{font-family:'Montserrat';font-weight:700;color:var(--azul);text-transform:none;font-size:1.22em;margin-bottom:16px;border-bottom:4px solid var(--teal2);display:inline-block;padding-bottom:5px;}
+.reveal h3{font-family:'Montserrat';font-weight:700;color:var(--teal);text-transform:none;}
+.reveal .center-slide{text-align:center;}
+.reveal ul{font-size:.85em;line-height:1.45;margin:4px 0 4px 1em;}
+.reveal li{margin:5px 0;}
+.reveal p{line-height:1.4;}
+.reveal .mini{font-size:.58em;color:var(--gris);}
+.reveal .small{font-size:.78em;}
+.tag{display:inline-block;background:var(--azul-cl);color:var(--azul);font-weight:700;font-size:.5em;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:999px;font-family:'Montserrat';}
+.tag.teal{background:var(--teal-cl);color:var(--teal);}
+.tag.amb{background:#FEF5E7;color:var(--amb);}
+.card{background:var(--caja);border-left:8px solid var(--azul2);border-radius:12px;padding:12px 16px;margin:9px 0;box-shadow:0 2px 8px rgba(27,79,114,.08);font-size:.8em;}
+.card.teal{border-left-color:var(--teal2);}.card.ambar{border-left-color:var(--amb2);}.card.roja{border-left-color:var(--rojo);}
+.card .ct{font-family:'Montserrat';font-weight:700;color:var(--azul);display:block;margin-bottom:3px;}
+.cols{display:flex;gap:20px;align-items:flex-start;}.cols>div{flex:1;min-width:0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.reveal table{font-size:.6em;border-collapse:collapse;margin:8px 0;}
+.reveal th{background:var(--azul);color:#fff;padding:6px 10px;font-family:'Montserrat';font-weight:700;}
+.reveal td{padding:5px 10px;border-bottom:1px solid #D5DBDB;}
+.btn{display:inline-block;background:var(--azul2);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:.68em;font-weight:700;font-family:'Lato';cursor:pointer;margin:3px;transition:.15s;}
+.btn:hover{background:var(--azul);}
+.btn.teal{background:var(--teal2);}.btn.ambar{background:var(--amb2);}.btn.ghost{background:#fff;color:var(--azul);border:2px solid var(--azul2);}
+.numero{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--azul);color:#fff;align-items:center;justify-content:center;font-weight:800;font-family:'Montserrat';margin-right:8px;font-size:.85em;flex-shrink:0;}
+.fase-card{display:flex;align-items:center;background:var(--caja);border-radius:10px;padding:7px 12px;margin:4px 0;font-size:.7em;border-left:6px solid var(--teal2);}
+.quiz .opciones button{display:block;width:100%;text-align:left;background:#fff;color:var(--tinta);border:2px solid #AED6F1;border-radius:10px;padding:8px 14px;margin:5px 0;font-size:.75em;font-family:'Lato';cursor:pointer;transition:.15s;}
+.quiz .opciones button:hover{border-color:var(--azul2);background:var(--azul-cl);}
+.quiz .opciones button.correcta{background:#D5F5E3;border-color:#229954;font-weight:700;}
+.quiz .opciones button.incorrecta{background:#FDEDEC;border-color:#E74C3C;}
+.quiz .feedback{display:none;margin-top:8px;padding:10px 14px;border-radius:10px;background:var(--teal-cl);font-size:.68em;border-left:6px solid var(--teal2);}
+.quiz .feedback.visible{display:block;}
+.respuesta{display:none;background:#FEF9E7;border-left:6px solid var(--amb2);border-radius:10px;padding:11px 15px;margin-top:9px;font-size:.7em;}
+.respuesta.visible{display:block;}
+.lab{display:flex;gap:16px;align-items:stretch;font-size:.6em;}
+.lab .panel{width:390px;background:var(--caja);border-radius:12px;padding:12px 16px;flex-shrink:0;}
+.lab .plot{flex:1;min-width:0;}
+.slider-fila{margin:6px 0;}
+.slider-fila label{font-weight:700;color:var(--azul);display:flex;justify-content:space-between;font-size:.95em;}
+.slider-fila input[type=range]{width:100%;accent-color:var(--azul2);height:16px;}
+.chip{display:inline-block;background:#fff;border:1.5px solid;border-radius:8px;padding:2px 9px;margin:2px;font-size:.85em;font-weight:700;}
+.activa{color:var(--rojo);font-weight:800;}.holgada{color:var(--teal);font-weight:700;}
+#banco-fases{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+#banco-fases button{background:#fff;border:2px solid var(--azul2);color:var(--azul);border-radius:10px;padding:8px 12px;font-size:.68em;font-weight:700;font-family:'Lato';cursor:pointer;}
+#banco-fases button:hover{background:var(--azul-cl);}
+#banco-fases button.usada{opacity:.2;pointer-events:none;}
+#banco-fases button.shake{animation:shake .4s;border-color:#E74C3C;color:#E74C3C;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#secuencia-fases{list-style:none;margin:6px 0;padding:0;counter-reset:fasen;}
+#secuencia-fases li{counter-increment:fasen;background:var(--teal-cl);border-left:6px solid var(--teal2);border-radius:8px;padding:5px 12px;margin:3px 0;font-size:.68em;font-weight:700;}
+#secuencia-fases li::before{content:counter(fasen)". ";color:var(--teal);font-family:'Montserrat';}
+.t-item{display:flex;gap:12px;margin:7px 0;font-size:.75em;align-items:flex-start;}
+.t-ano{font-family:'Montserrat';font-weight:800;color:var(--amb);min-width:90px;}
+.reveal .portada h1{font-size:2.5em;margin-bottom:0;}
+.prof-card{display:inline-block;background:var(--caja);border:2px solid var(--azul-cl);border-radius:14px;padding:12px 28px;margin-top:18px;font-size:.85em;}
+.kbox{background:#fff;border:2px solid var(--azul-cl);border-radius:12px;padding:8px 14px;margin:6px 0;}
+.reveal td b{color:var(--azul);}
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ================= PORTADA ================= -->
+<section class="center-slide">
+  <p class="tag">Facultad de Ingeniería · Semestre 2026-II</p>
+  <h1>Investigación de Operaciones</h1>
+  <h3>Sesión 1 · Introducción a la IO y Programación Lineal</h3>
+  <div class="prof-card">👩‍🏫 Docente: <strong>Ing. Verónica Núñez Butrón</strong></div>
+  <p class="mini" style="margin-top:22px">Duración: 4 horas · Ingeniería de pregrado<br>
+  Basado en Hillier &amp; Hillier, <em>Introducción a la Investigación de Operaciones</em>, capítulos 1–3<br>
+  Navega con las flechas ← → · Presiona <b>Esc</b> para el mapa de diapositivas</p>
+</section>
+
+<!-- ================= HOJA DE RUTA ================= -->
+<section>
+  <h2>🗺️ Hoja de ruta de la sesión (4 horas)</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">⏱️ Bloque 1 · 50 min</span><b>Fundamentos de IO:</b> historia, naturaleza e impacto en el mundo real.</div>
+    <div class="card teal"><span class="ct">⏱️ Bloque 2 · 50 min</span><b>El enfoque de modelado:</b> las 6 fases de un estudio de IO + <b>Caso Continental Airlines</b>.</div>
+    <div class="card ambar"><span class="ct">☕ Recreo · 10 min</span>Pausa activa con dato curioso de IO.</div>
+    <div class="card"><span class="ct">⏱️ Bloque 3 · 50 min</span><b>Programación lineal:</b> modelo, método gráfico y <b>laboratorio interactivo</b> con deslizadores.</div>
+    <div class="card teal"><span class="ct">⏱️ Bloque 4 · 50 min</span><b>Caso AgroExport Perú</b>, aplicaciones en el Perú y el mundo.</div>
+    <div class="card ambar"><span class="ct">⏱️ Cierre · 30 min</span>Conclusiones, recomendaciones y <b>5 preguntas de reto</b> (fácil → difícil).</div>
+  </div>
+</section>
+
+<!-- ================= LOGROS ================= -->
+<section>
+  <h2>🎯 Logros de aprendizaje</h2>
+  <p>Al finalizar la sesión, el estudiante será capaz de:</p>
+  <ul>
+    <li>✅ <b>Explicar</b> qué es la investigación de operaciones, su origen y su impacto en las organizaciones.</li>
+    <li>✅ <b>Describir</b> las seis fases de un estudio de IO y el rol de cada una.</li>
+    <li>✅ <b>Identificar</b> los componentes de un modelo matemático: variables de decisión, función objetivo, restricciones y parámetros.</li>
+    <li>✅ <b>Formular</b> modelos de programación lineal a partir de problemas reales (mezcla de productos, asignación de recursos).</li>
+    <li>✅ <b>Resolver gráficamente</b> problemas de PL con dos variables e interpretar la solución óptima, la holgura y el análisis de sensibilidad.</li>
+  </ul>
+  <div class="card teal"><span class="ct">💡 ¿Por qué importa?</span>La IO ahorró miles de millones de dólares a empresas como Samsung, AT&amp;T, Sears y Merrill Lynch. ¡Hoy aprenderemos la ciencia que hay detrás!</div>
+</section>
+
+<!-- ================= BLOQUE 1 ================= -->
+<section class="center-slide" data-background-color="#EAF4FB">
+  <p class="tag">Bloque 1 · 50 min</p>
+  <h1 style="font-size:1.7em">¿Qué es la Investigación de Operaciones?</h1>
+</section>
+
+<section>
+  <h2>Definición: “investigar sobre las operaciones”</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Se aplica a la <b>conducción y coordinación de actividades</b> (operaciones) dentro de una organización.</li>
+        <li>La naturaleza de la organización es irrelevante: manufactura, transporte, salud, finanzas, fuerzas armadas…</li>
+        <li>También se le llama <b>ciencia de la administración</b> (<em>management science</em>).</li>
+        <li>Usa el <b>método científico</b> para explorar los problemas.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card"><span class="ct">🔬 El ciclo del método científico en IO</span>
+      1. Observación cuidadosa y formulación del problema<br>
+      2. Construcción de un modelo (generalmente matemático)<br>
+      3. Experimentación para probar la hipótesis<br>
+      4. <b>Validación del modelo</b><br>
+      5. Conclusiones claras para el tomador de decisiones</div>
+    </div>
+  </div>
+  <p class="mini">Fuente: Hillier &amp; Hillier, cap. 1, sección 1.2.</p>
+</section>
+
+<section>
+  <h2>🕰️ Orígenes: la Segunda Guerra Mundial</h2>
+  <ul>
+    <li>Raíces antiguas (método científico aplicado a la administración), pero el <b>inicio formal</b> de la IO ocurre en la <b>Segunda Guerra Mundial</b>.</li>
+    <li>Urgencia militar: <b>asignar recursos escasos</b> a las maniobras bélicas de la manera más eficaz.</li>
+    <li>Las administraciones de EE. UU. y Gran Bretaña llamaron a científicos para hacer <b>“investigación sobre operaciones (militares)”</b> → los primeros equipos de IO.</li>
+  </ul>
+  <div class="grid3">
+    <div class="card"><span class="ct">📡 Radar</span>Contribuyó al triunfo en la guerra aérea de Gran Bretaña.</div>
+    <div class="card teal"><span class="ct">🚢 Antisubmarinos</span>Clave en la victoria de la campaña del Atlántico Norte.</div>
+    <div class="card ambar"><span class="ct">🌏 Pacífico</span>Esfuerzos similares apoyaron la campaña del Pacífico.</div>
+  </div>
+</section>
+
+<section>
+  <h2>📈 De la guerra a la industria: línea de tiempo</h2>
+  <div class="t-item"><span class="t-ano">1947</span><span><b>George Dantzig</b> desarrolla el <b>método símplex</b> para programación lineal: la herramienta más usada de la IO.</span></div>
+  <div class="t-item"><span class="t-ano">Años 50</span><span>La IO entra a organizaciones industriales, de negocios y de gobierno. Se consolidan la programación dinámica, teoría de colas e inventarios.</span></div>
+  <div class="t-item"><span class="t-ano">Años 80</span><span><b>Revolución de las computadoras personales</b> + paquetes de software: la IO al alcance de muchos.</span></div>
+  <div class="t-item"><span class="t-ano">Hoy</span><span>Millones de usuarios; modelos con <b>millones de variables</b>; la IO impulsa aerolíneas, minería, banca, salud y logística.</span></div>
+  <div class="card teal"><span class="ct">🧩 Dos motores del desarrollo de la IO</span>1) Avance de las técnicas (símplex, etc.) &nbsp;·&nbsp; 2) La revolución de las computadoras.</div>
+</section>
+
+<section>
+  <h2>🧬 Naturaleza de la IO: 4 características</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">🔬 1. Enfoque científico</span>Observación → modelo → experimentos → validación. IO ≈ ciencia de la administración.</div>
+    <div class="card teal"><span class="ct">🏢 2. Visión organizacional</span>Resuelve conflictos de intereses entre componentes buscando <b>el bien del sistema completo</b> (evita la suboptimización).</div>
+    <div class="card ambar"><span class="ct">🏆 3. Búsqueda de la mejor solución</span>No se conforma con mejorar: busca el <b>mejor curso de acción posible</b> (solución óptima).</div>
+    <div class="card"><span class="ct">👥 4. Enfoque de equipo</span>Matemáticos, estadísticos, economistas, ingenieros, informáticos, especialistas del comportamiento…</div>
+  </div>
+</section>
+
+<section>
+  <h2>💰 Impacto real de la IO en el mundo</h2>
+  <table>
+    <tr><th>Organización</th><th>Área de aplicación</th><th>Ahorro / beneficio anual</th></tr>
+    <tr><td>Continental Airlines</td><td>Reasignación de tripulaciones</td><td><b>$40 millones</b></td></tr>
+    <tr><td>Samsung Electronics</td><td>Manufactura de semiconductores</td><td><b>+ $1 000 millones</b> en ganancias</td></tr>
+    <tr><td>AT&amp;T</td><td>Centros de atención telefónica</td><td><b>$750 millones</b></td></tr>
+    <tr><td>Memorial Sloan-Kettering</td><td>Diseño de terapia de radiación</td><td><b>$459 millones</b></td></tr>
+    <tr><td>Deere &amp; Company</td><td>Inventarios en cadena de suministro</td><td><b>− $1 000 millones</b> en inventario</td></tr>
+    <tr><td>Sears</td><td>Rutas de servicio y entregas</td><td><b>$42 millones</b></td></tr>
+    <tr><td>Merrill Lynch</td><td>Análisis de precios de servicios</td><td><b>$50 millones</b></td></tr>
+    <tr><td>Federal Express</td><td>Planeación logística de envíos</td><td>No estimado (estratégico)</td></tr>
+  </table>
+  <p class="mini">Fuente: Tabla 1.1 de Hillier &amp; Hillier. En muchos casos, beneficios como <b>mejor servicio al cliente</b> fueron más importantes que el dinero.</p>
+</section>
+
+<section>
+  <h2>🤔 Para pensar antes de continuar…</h2>
+  <div class="card ambar"><span class="ct">Situación</span>Una tormenta acaba de cancelar 200 vuelos de una aerolínea. Hay miles de tripulantes fuera de posición, regulaciones gubernamentales, contratos sindicales y vuelos que cubrir en las próximas horas.</div>
+  <p><b>¿Cómo decidirías a quién asignar a cada vuelo?</b> ¿Intuición? ¿Una hoja de cálculo? ¿Un modelo matemático con millones de variables?</p>
+  <p class="small">➡️ En el Bloque 2 veremos cómo Continental Airlines resolvió exactamente esto… y ganó el <b>Premio Franz Edelman</b>.</p>
+</section>
+
+<!-- ================= BLOQUE 2 ================= -->
+<section class="center-slide" data-background-color="#E8F8F5">
+  <p class="tag teal">Bloque 2 · 50 min</p>
+  <h1 style="font-size:1.7em">El enfoque de modelado:<br>las 6 fases de un estudio de IO</h1>
+</section>
+
+<section>
+  <h2>🔄 Las 6 fases de un estudio de IO</h2>
+  <div class="fase-card"><span class="numero">1</span>Definición del problema de interés y recolección de datos relevantes.</div>
+  <div class="fase-card"><span class="numero">2</span>Formulación de un modelo matemático que represente el problema.</div>
+  <div class="fase-card"><span class="numero">3</span>Desarrollo de un procedimiento (computadora) para obtener la solución.</div>
+  <div class="fase-card"><span class="numero">4</span>Prueba del modelo y mejoramiento (validación).</div>
+  <div class="fase-card"><span class="numero">5</span>Preparación para la aplicación del modelo prescrita por la administración.</div>
+  <div class="fase-card"><span class="numero">6</span>Implementación.</div>
+  <p class="mini">⚠️ Las fases se traslapan y no siempre se siguen en estricto orden: la IO requiere ingenio e innovación.</p>
+</section>
+
+<section>
+  <h2>Fase 1 · Definir el problema y reunir datos</h2>
+  <div class="cols">
+    <div>
+      <ul class="small">
+        <li>Los problemas reales llegan <b>vagos e imprecisos</b>. “Es difícil obtener una respuesta correcta de un problema enfocado de manera equivocada”.</li>
+        <li>El equipo de IO <b>asesora</b>, no decide: presenta opciones y la administración elige.</li>
+        <li>Determinar los <b>objetivos apropiados</b> con el tomador de decisiones desde el inicio.</li>
+        <li>Evitar la <b>suboptimización</b>: el bienestar de toda la organización primero.</li>
+        <li>Datos “blandos” (estimaciones), nuevas bases de datos, <b>minería de datos</b> (data mining).</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card teal"><span class="ct">🏦 Ejemplo: Merrill Lynch</span>Base de datos de <b>200 GB</b>: 5 millones de clientes, 10 millones de cuentas, 100 millones de transacciones.<br><br>Resultado: <b>+$50 000 millones</b> en activos de clientes y <b>+$80 millones</b> en ganancias.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Fase 2 · El modelo matemático</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Un modelo es una <b>representación idealizada</b> expresada con símbolos y expresiones matemáticas:</p>
+      <ul class="small">
+        <li><b>Variables de decisión</b> \(x_1, x_2, \dots, x_n\): las decisiones cuantificables.</li>
+        <li><b>Función objetivo</b>: medida de desempeño, p. ej. \(Z = 3x_1 + 5x_2\).</li>
+        <li><b>Restricciones</b>: limitaciones, p. ej. \(x_1 + 2x_2 \le 10\).</li>
+        <li><b>Parámetros</b>: constantes del modelo (coeficientes).</li>
+      </ul>
+      <p class="small">Construir <b>de lo simple a lo complejo</b>. Equilibrio entre precisión y manejo.</p>
+    </div>
+    <div>
+      <div class="card"><span class="ct">✅ Ventajas</span>Conciso · revela relaciones causa-efecto · indica qué datos faltan · puente a las computadoras.</div>
+      <div class="card ambar"><span class="ct">⚠️ Cuidado</span>Es una idealización: requiere supuestos de simplificación y <b>pruebas de validez</b>. Criterio: ¿predice bien los <b>efectos relativos</b> de cada alternativa?</div>
+      <div class="card teal"><span class="ct">🌊 Ejemplo: Rijkswaterstaat (Holanda)</span>Sistema de ¡<b>50 modelos</b>! para la política nacional del agua. Ahorró cientos de millones de dólares.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Fase 3 · Obtener soluciones: ¿optimizar o satisfacer?</h2>
+  <div class="cols">
+    <div>
+      <ul class="small">
+        <li>La IO busca la <b>solución óptima</b>… pero solo respecto al modelo.</li>
+        <li><b>Herbert Simon</b> (Premio Nobel): en la práctica es más común <b>satisfacer</b> que optimizar → solución “lo suficientemente buena”.</li>
+        <li>Cuando optimizar es muy costoso o lento se usan <b>heurísticas</b> y <b>metaheurísticas</b>.</li>
+        <li><b>Análisis posóptimo</b> (“¿qué pasa si…?”): sensibilidad, compensaciones, escenarios. Hoy las hojas de cálculo lo hacen accesible a los gerentes.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card ambar"><span class="ct">🗣️ Frase célebre (Samuel Eilon)</span>“Optimizar es la ciencia de lo absoluto; satisfacer es el arte de lo factible”.</div>
+      <div class="card"><span class="ct">🎯 Parámetro sensible</span>Aquel cuyo valor <b>no puede cambiar sin que cambie la solución óptima</b>. ¡Estos deben estimarse con máximo cuidado!</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Fase 4 · Prueba del modelo (validación)</h2>
+  <ul>
+    <li>Analogía con el desarrollo de software: la primera versión siempre tiene <b>fallas</b> → probar exhaustivamente.</li>
+    <li>Ver el “<b>bosque</b>” (modelo global) y no solo los “árboles” (detalles); incluir a alguien que no haya participado en su construcción.</li>
+    <li><b>Prueba retrospectiva</b>: usar datos históricos para reconstruir el pasado y comparar el desempeño del modelo contra lo que realmente ocurrió.</li>
+    <li>Continuar con las circunstancias actuales un tiempo para obtener <b>datos nuevos</b>.</li>
+    <li>Probar con valores extremos de los parámetros: ¿los resultados siguen siendo plausibles?</li>
+  </ul>
+  <div class="card teal"><span class="ct">💻 Ejemplo: IBM (inventario de refacciones)</span>Los futuros usuarios (gerentes escépticos) participaron en un <b>equipo de usuarios</b> que probó el sistema y generó mejoras clave. Resultado: inventario reducido en <b>$250 millones</b> y ahorro anual de <b>$20 millones</b>.</div>
+</section>
+
+<section>
+  <h2>Fases 5 y 6 · Preparar y aplicar el modelo</h2>
+  <div class="cols">
+    <div class="card"><span class="ct">🛠️ Fase 5: Preparación</span>
+      <ul class="small">
+        <li>Sistema bien documentado: modelo + procedimiento de solución + análisis posóptimo.</li>
+        <li>Bases de datos actualizadas, programas de interfaz, informes gerenciales.</li>
+        <li><b>Sistemas de apoyo a las decisiones</b> (DSS): ayudan, no sustituyen, al gerente.</li>
+        <li>Mantenimiento del sistema ante cambios futuros.</li>
+      </ul>
+    </div>
+    <div class="card teal"><span class="ct">🚀 Fase 6: Implementación</span>
+      <ul class="small">
+        <li>Aquí y solo aquí se cosechan los beneficios.</li>
+        <li>Requiere apoyo de la <b>alta administración</b> y la gerencia operativa.</li>
+        <li>Buena comunicación → la administración siente el estudio como suyo.</li>
+        <li>Capacitación del personal y supervisión posterior.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card ambar"><span class="ct">🇰🇷 Ejemplo: Samsung Electronics</span>Más de <b>3 000 personas capacitadas</b>, implementación gradual durante 5 años → de la manufacturera menos eficiente a la más eficiente en semiconductores: <b>+$1 000 millones</b> en ganancias.</div>
+</section>
+
+<!-- JUEGO: ORDENAR FASES -->
+<section>
+  <h2>🎮 Juego: ordena las 6 fases</h2>
+  <p class="small">Haz clic en las fases <b>en el orden correcto</b> (1 → 6). Si te equivocas, ¡se cuenta el error!</p>
+  <div id="banco-fases"></div>
+  <p class="mini" id="orden-msg">Cargando…</p>
+  <ol id="secuencia-fases"></ol>
+  <div class="cols">
+    <div><span class="mini" id="orden-err">Errores: 0</span></div>
+    <div><button class="btn ghost" onclick="initOrden()">🔄 Reiniciar</button></div>
+  </div>
+</section>
+
+<!-- CASO 1: CONTINENTAL -->
+<section>
+  <h2>✈️ Caso de estudio 1 · Continental Airlines (real)</h2>
+  <div class="cols">
+    <div>
+      <p class="small"><b>El problema:</b> más de 2 000 vuelos diarios; interrupciones por clima, fallas mecánicas y tripulaciones ausentes obligan a <b>reasignar tripulaciones con rapidez</b>, cumpliendo regulaciones y contratos.</p>
+      <p class="small"><b>El modelo:</b> modelo matemático enorme con <b>millones de variables de decisión</b> y miles de restricciones que considera todas las asignaciones posibles.</p>
+      <p class="small"><b>El sistema:</b> <em>CrewSolver</em>, un sistema de apoyo a las decisiones con interfaz gráfica para los coordinadores.</p>
+    </div>
+    <div>
+      <div class="card teal"><span class="ct">🏆 Resultados</span>
+        <ul class="small">
+          <li>Primer año (2001): 4 crisis mayores (2 tormentas de nieve, una inundación, el 11-S) → ahorro de <b>$40 millones</b>.</li>
+          <li>Ventaja competitiva frente a otras aerolíneas.</li>
+          <li><b>Premio Franz Edelman 2002</b> (1er lugar).</li>
+        </ul>
+      </div>
+      <div class="card"><span class="ct">🔍 Fases que se observan</span><span class="small">Definición clara (F1) · modelo gigante (F2) · solución inmediata (F3) · DSS CrewSolver (F5) · uso en crisis reales (F6).</span></div>
+    </div>
+  </div>
+  <p class="mini">Fuente: Yu et al., “A New Era for Crew Recovery at Continental Airlines”, Interfaces, 2003.</p>
+</section>
+
+<section class="center-slide" data-background-color="#FEF9E7">
+  <h2>☕ Recreo · 10 minutos</h2>
+  <div class="card ambar" style="max-width:800px;margin:auto;text-align:left"><span class="ct">💬 Dato curioso para comentar al volver</span>La IO planeó la logística de la <b>Operación Tormenta del Desierto</b> del ejército de EE. UU., y Federal Express la usa desde su fundación en 1973 para tomar sus decisiones más importantes: “la IO salvó a la compañía en sus primeros años”.<br><br>Estira las piernas, hidrátate y piensa: <em>¿qué problema de tu ciudad resolverías con IO?</em></div>
+</section>
+
+<!-- ================= BLOQUE 3 ================= -->
+<section class="center-slide" data-background-color="#EAF4FB">
+  <p class="tag">Bloque 3 · 50 min</p>
+  <h1 style="font-size:1.7em">Programación Lineal:<br>la herramienta estrella de la IO</h1>
+</section>
+
+<section>
+  <h2>¿Qué es la programación lineal (PL)?</h2>
+  <ul>
+    <li>Clasificada como uno de los <b>avances científicos más importantes de mediados del siglo XX</b>.</li>
+    <li>Problema general: <b>asignar recursos limitados a actividades que compiten por ellos</b>, de forma óptima.</li>
+    <li><b>“Lineal”</b>: todas las funciones del modelo son funciones lineales.</li>
+    <li><b>“Programación”</b> = planeación (no tiene que ver con programar computadoras).</li>
+    <li>Se resuelve con el eficiente <b>método símplex</b> (Dantzig, 1947), incluso a gran escala.</li>
+  </ul>
+  <div class="grid3">
+    <div class="card"><span class="ct">🏭 Ejemplos</span>Mezcla de productos</div>
+    <div class="card teal"><span class="ct">🏥 Ejemplos</span>Diseño de terapia de radiación</div>
+    <div class="card ambar"><span class="ct">🌾 Ejemplos</span>Planeación agrícola y control de contaminación</div>
+  </div>
+</section>
+
+<section>
+  <h2>📐 Forma estándar del modelo de PL</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Elegir \(x_1, x_2, \dots, x_n\) para</p>
+      \[ \text{Maximizar } Z = c_1x_1 + c_2x_2 + \cdots + c_nx_n \]
+      <p class="small">sujeto a las restricciones</p>
+      \[
+      \begin{aligned}
+      a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n &\le b_1\\
+      a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n &\le b_2\\
+      &\ \ \vdots\\
+      a_{m1}x_1 + a_{m2}x_2 + \cdots + a_{mn}x_n &\le b_m\\
+      x_j &\ge 0,\quad j=1,\dots,n
+      \end{aligned}
+      \]
+    </div>
+    <div>
+      <div class="card"><span class="ct">📖 Terminología</span>
+        <ul class="small">
+          <li>\(Z\): medida global de desempeño.</li>
+          <li>\(x_j\): nivel de la actividad \(j\) → <b>variables de decisión</b>.</li>
+          <li>\(c_j\): contribución unitaria a \(Z\).</li>
+          <li>\(b_i\): cantidad disponible del recurso \(i\).</li>
+          <li>\(a_{ij}\): recurso \(i\) consumido por unidad de la actividad \(j\).</li>
+          <li>Restricciones <b>funcionales</b> y de <b>no negatividad</b>.</li>
+        </ul>
+      </div>
+      <div class="card teal"><span class="ct">🔁 Otras formas legítimas</span>Minimizar \(Z\) · restricciones \(\ge\) · restricciones de igualdad \(=\) · variables sin restricción de signo.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🧾 Terminología de las soluciones</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">Solución factible</span>Cumple <b>todas</b> las restricciones.</div>
+    <div class="card roja"><span class="ct">Solución no factible</span>Viola al menos una restricción.</div>
+    <div class="card teal"><span class="ct">Región factible</span>Conjunto de todas las soluciones factibles.</div>
+    <div class="card ambar"><span class="ct">Solución óptima</span>Factible, con el valor más favorable de \(Z\).</div>
+  </div>
+  <div class="card"><span class="ct">📍 Solución factible en un vértice (FEV)</span>Solución que está en una <b>esquina</b> de la región factible.<br>
+  <span class="small"><b>Relación clave:</b> si un problema de PL tiene solución óptima única, esta <b>siempre es una FEV</b>; si hay óptimos múltiples, al menos dos son FEV. ¡Por eso el método símplex solo recorre vértices!</span></div>
+  <p class="mini">Posibilidades: solución única · óptimos múltiples (infinitos) · sin soluciones factibles · objetivo no acotado.</p>
+</section>
+
+<section>
+  <h2>🧱 Los 4 supuestos de la programación lineal</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">1. Proporcionalidad</span>La contribución de cada actividad a \(Z\) y a las restricciones es <b>proporcional</b> a su nivel \(x_j\). Sin costos fijos ni rendimientos marginales crecientes/decrecientes (si los hay → programación no lineal o entera).</div>
+    <div class="card teal"><span class="ct">2. Aditividad</span>Cada función es la <b>suma</b> de las contribuciones individuales: no hay términos de producto cruzado \(x_1x_2\) (productos complementarios o maquinaria compartida los generarían).</div>
+    <div class="card ambar"><span class="ct">3. Divisibilidad</span>Las variables pueden tomar <b>valores fraccionales</b>. Si deben ser enteras → programación entera (cap. 11).</div>
+    <div class="card"><span class="ct">4. Certidumbre</span>Los parámetros (\(c_j, a_{ij}, b_i\)) son <b>constantes conocidas</b>. Casi nunca se cumple del todo → por eso el <b>análisis de sensibilidad</b> es obligatorio.</div>
+  </div>
+  <p class="mini">En la práctica: pequeñas disparidades son aceptables si el modelo conserva alta correlación con la realidad.</p>
+</section>
+
+<section>
+  <h2>🏭 Ejemplo prototípico · Wyndor Glass Co.</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Wyndor produce vidrio de alta calidad. Lanzará <b>dos productos nuevos</b> que compiten por capacidad en 3 plantas:</p>
+      <ul class="small">
+        <li>Producto 1: puerta de vidrio con marco de aluminio.</li>
+        <li>Producto 2: ventana corrediza con marco de madera.</li>
+      </ul>
+      <p class="small"><b>Pregunta clave:</b> ¿qué mezcla de producción maximiza la ganancia?</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Planta</th><th>Prod. 1 (h/lote)</th><th>Prod. 2 (h/lote)</th><th>Horas disponibles/semana</th></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>4</td></tr>
+        <tr><td>2</td><td>0</td><td>2</td><td>12</td></tr>
+        <tr><td>3</td><td>3</td><td>2</td><td>18</td></tr>
+        <tr><td><b>Ganancia/lote</b></td><td><b>$3 000</b></td><td><b>$5 000</b></td><td></td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="card teal"><span class="ct">📋 Datos que el equipo de IO debió reunir (Fase 1)</span><span class="small">① Horas disponibles por planta · ② Horas por lote de cada producto (ingenieros de manufactura) · ③ Ganancia por lote (contabilidad + marketing). La ganancia por lote es constante → se satisface la proporcionalidad.</span></div>
+</section>
+
+<section>
+  <h2>✍️ Formulación del modelo Wyndor</h2>
+  <div class="cols">
+    <div>
+      <p class="small"><b>Las 3 preguntas de oro:</b></p>
+      <ul class="small">
+        <li>¿Qué <b>decisiones</b> se toman? → lotes semanales de cada producto.</li>
+        <li>¿Qué <b>restricciones</b> existen? → horas disponibles por planta.</li>
+        <li>¿Cuál es la <b>medida de desempeño</b>? → ganancia total semanal (maximizar).</li>
+      </ul>
+      <p class="small">Definimos:<br>
+      \(x_1\) = lotes/semana del producto 1<br>
+      \(x_2\) = lotes/semana del producto 2<br>
+      \(Z\) = ganancia semanal (miles de $)</p>
+    </div>
+    <div>
+      \[ \text{Maximizar } Z = 3x_1 + 5x_2 \]
+      \[
+      \begin{aligned}
+      \text{sujeto a:}\quad x_1 &\le 4 && \text{(planta 1)}\\
+      2x_2 &\le 12 && \text{(planta 2)}\\
+      3x_1 + 2x_2 &\le 18 && \text{(planta 3)}\\
+      x_1,\ x_2 &\ge 0
+      \end{aligned}
+      \]
+    </div>
+  </div>
+  <p class="mini">Observa cómo la tabla de datos “se duplica” en los coeficientes del modelo. 🎯</p>
+</section>
+
+<section>
+  <h2>📉 Método gráfico (2 variables)</h2>
+  <div class="cols">
+    <div>
+      <p class="small"><b>Pasos:</b></p>
+      <ul class="small">
+        <li><b>1.</b> Graficar cada restricción como recta y hallar la <b>región factible</b> (intersección de semiplanos + no negatividad).</li>
+        <li><b>2.</b> Trazar rectas de la función objetivo \(3x_1 + 5x_2 = Z\) para varios \(Z\): son <b>paralelas</b>.</li>
+        <li><b>3.</b> Forma pendiente-ordenada: \[ x_2 = -\tfrac{3}{5}x_1 + \tfrac{1}{5}Z \] pendiente fija \(-\tfrac{3}{5}\); mayor \(Z\) → recta más arriba.</li>
+        <li><b>4.</b> Deslizar una regla con esa pendiente hasta el último punto que toca la región factible → <b>vértice óptimo</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card teal"><span class="ct">✅ Solución óptima</span>
+        \[ x_1 = 2,\quad x_2 = 6,\quad Z = 36 \]
+        <span class="small">Producir <b>2 lotes de puertas</b> y <b>6 lotes de ventanas</b> por semana → ganancia de <b>$36 000 semanales</b>. El punto (2,6) es la intersección de \(2x_2=12\) y \(3x_1+2x_2=18\) (se resuelve el sistema de dos ecuaciones).</span>
+      </div>
+      <div class="card ambar"><span class="ct">🧠 Recuerda</span>El óptimo siempre cae en un <b>vértice</b> de la región factible.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LABORATORIO INTERACTIVO -->
+<section>
+  <h2>🧪 Laboratorio interactivo · Wyndor en vivo</h2>
+  <div class="lab">
+    <div class="panel">
+      <b style="color:var(--azul)">Mueve los deslizadores y observa:</b>
+      <div class="slider-fila"><label>Ganancia puertas \(c_1\) ($000) <span id="v-c1">3</span></label><input type="range" id="sl-c1" min="0" max="10" step="0.5" value="3"></div>
+      <div class="slider-fila"><label>Ganancia ventanas \(c_2\) ($000) <span id="v-c2">5</span></label><input type="range" id="sl-c2" min="0" max="10" step="0.5" value="5"></div>
+      <div class="slider-fila"><label>Horas planta 1 \(b_1\) <span id="v-b1">4</span></label><input type="range" id="sl-b1" min="0" max="10" step="1" value="4"></div>
+      <div class="slider-fila"><label>Horas planta 2 \(b_2\) <span id="v-b2">12</span></label><input type="range" id="sl-b2" min="0" max="24" step="1" value="12"></div>
+      <div class="slider-fila"><label>Horas planta 3 \(b_3\) <span id="v-b3">18</span></label><input type="range" id="sl-b3" min="0" max="36" step="1" value="18"></div>
+      <div style="margin-top:6px">
+        <button class="btn ghost" data-preset="3,5,4,12,18">Original</button>
+        <button class="btn" data-preset="3,9,4,12,18">Ventanas +rentables</button>
+        <button class="btn" data-preset="6,5,4,12,18">Puertas +rentables</button>
+        <button class="btn ambar" data-preset="3,5,4,12,12">Falla planta 3</button>
+        <button class="btn ambar" data-preset="3,5,2,12,18">Cuello de botella P1</button>
+      </div>
+      <div class="kbox" style="margin-top:8px">
+        <b>Mezcla óptima:</b> <span id="res-sol">—</span><br>
+        <b>Ganancia:</b> <span id="res-z">—</span>
+      </div>
+      <table id="res-tabla" style="width:100%"></table>
+    </div>
+    <div class="plot">
+      <svg id="wyndor-svg" viewBox="0 0 660 560" style="width:100%;height:520px;background:#fff;border:1px solid #E5E8E8;border-radius:10px"></svg>
+      <div class="mini" style="margin-top:4px">
+        <span class="chip" style="border-color:#E67E22;color:#E67E22">— Planta 1</span>
+        <span class="chip" style="border-color:#8E44AD;color:#8E44AD">— Planta 2</span>
+        <span class="chip" style="border-color:#2E86C1;color:#2E86C1">— Planta 3</span>
+        <span class="chip" style="border-color:#F39C12;color:#F39C12">--- Recta objetivo Z</span>
+        <span class="chip" style="border-color:#17A589;color:#17A589">■ Región factible</span>
+        <span class="chip" style="border-color:#E74C3C;color:#E74C3C">● Óptimo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎯 Retos del laboratorio (en equipos de 3)</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">Reto 1 · Análisis de sensibilidad</span>Aumenta \(c_2\) (ganancia de ventanas) de 5 a 9. ¿Cambia la mezcla óptima? ¿Por qué? <em>(Pista: observa la pendiente de la recta objetivo).</em></div>
+    <div class="card teal"><span class="ct">Reto 2 · Holgura</span>Con los datos originales, ¿qué planta tiene holgura? Si compraras 2 horas extra, ¿en cuál planta las comprarías y por qué?</div>
+    <div class="card ambar"><span class="ct">Reto 3 · Escasez</span>Aplica el preset “Falla planta 3” (\(b_3=12\)). ¿Cuál es la nueva solución? ¿Cuánto pierde la empresa?</div>
+    <div class="card"><span class="ct">Reto 4 · Pensar como gerente</span>¿Puedes lograr que la restricción de la planta 1 quede activa (holgura cero)? ¿Qué decisión gerencial representaría eso?</div>
+  </div>
+  <p class="mini">💬 Discutan 5 minutos y compartimos respuestas. Esto es exactamente lo que hace un analista de IO con el <b>análisis posóptimo</b>.</p>
+</section>
+
+<section>
+  <h2>🔍 Posibles resultados de un modelo de PL</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">✅ Solución óptima única</span>Un solo vértice maximiza \(Z\). Caso Wyndor: (2, 6).</div>
+    <div class="card teal"><span class="ct">♾️ Óptimos múltiples</span>Si la ganancia de ventanas bajara a $2 000: \(Z=3x_1+2x_2\) es paralela a una frontera → <b>infinitas soluciones óptimas</b> sobre el segmento entre (2,6) y (4,3), todas con \(Z=18\). Al menos dos son vértices.</div>
+    <div class="card roja"><span class="ct">🚫 Sin soluciones factibles</span>Ej.: agregar \(3x_1+5x_2 \ge 50\) elimina por completo la región factible. El problema “no tiene sentido” tal como está planteado.</div>
+    <div class="card ambar"><span class="ct">📈 Objetivo no acotado</span>Si faltaran restricciones, \(Z\) puede crecer indefinidamente. Casi siempre indica un <b>error de formulación</b>.</div>
+  </div>
+</section>
+
+<!-- ================= BLOQUE 4 ================= -->
+<section class="center-slide" data-background-color="#E8F8F5">
+  <p class="tag teal">Bloque 4 · 50 min</p>
+  <h1 style="font-size:1.7em">Caso de estudio 2 y aplicaciones en el Perú</h1>
+</section>
+
+<section>
+  <h2>🫐 Caso de estudio 2 · AgroExport Perú S.A.C.</h2>
+  <p class="mini"><span class="tag teal">Caso académico diseñado para la sesión · contexto real de la agroindustria peruana</span></p>
+  <div class="cols">
+    <div>
+      <p class="small">Empresa agroexportadora de <b>arándanos</b> en el valle de Chavimochic (La Libertad). Tiene 3 parcelas y debe decidir cuántas hectáreas sembrar de cada variedad para la próxima campaña.</p>
+      <ul class="small">
+        <li><b>Variedad Ventura:</b> resistente, rendimiento estable.</li>
+        <li><b>Variedad Biloxi:</b> mejor precio, exige más agua y mano de obra.</li>
+        <li>Contrato de exportación: mínimo <b>300 ha de Ventura</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Dato</th><th>Ventura</th><th>Biloxi</th></tr>
+        <tr><td>Ganancia (miles S/ por ha)</td><td><b>45</b></td><td><b>52</b></td></tr>
+        <tr><td>Agua (miles m³ por ha)</td><td>4</td><td>5</td></tr>
+        <tr><td>Mano de obra (jornales/ha)</td><td>80</td><td>100</td></tr>
+      </table>
+      <table>
+        <tr><th>Parcela</th><th>Ha disponibles</th><th>Agua asignada (miles m³)</th></tr>
+        <tr><td>A</td><td>400</td><td>1 800</td></tr>
+        <tr><td>B</td><td>600</td><td>2 600</td></tr>
+        <tr><td>C</td><td>500</td><td>1 600</td></tr>
+      </table>
+      <p class="mini">Mano de obra total disponible: <b>120 000 jornales</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>✍️ Formulación del caso AgroExport</h2>
+  <p class="small"><b>Variables:</b> \(x_{ij}\) = hectáreas de la variedad \(j\) sembradas en la parcela \(i\), con \(i\in\{A,B,C\}\), \(j\in\{V,B\}\) (6 variables).</p>
+  \[ \text{Max } Z = 45(x_{AV}+x_{BV}+x_{CV}) + 52(x_{AB}+x_{BB}+x_{CB}) \quad (\text{miles de S/}) \]
+  \[
+  \begin{aligned}
+  x_{AV}+x_{AB} \le 400 \quad &x_{BV}+x_{BB} \le 600 \quad x_{CV}+x_{CB} \le 500 &&\text{(tierra por parcela)}\\
+  4x_{AV}+5x_{AB} \le 1800 \quad &4x_{BV}+5x_{BB} \le 2600 \quad 4x_{CV}+5x_{CB} \le 1600 &&\text{(agua por parcela)}\\
+  80(x_{AV}+x_{BV}+x_{CV}) + 100(x_{AB}+x_{BB}+x_{CB}) &\le 120000 &&\text{(jornales)}\\
+  x_{AV}+x_{BV}+x_{CV} &\ge 300 &&\text{(contrato)}\\
+  x_{ij} &\ge 0
+  \end{aligned}
+  \]
+  <div class="card teal"><span class="ct">🗣️ Pregunta para la clase</span>¿Qué supuestos de la PL se cumplen aquí y cuál es el más riesgoso? <em>(Pista: el clima y el precio internacional del arándano son inciertos → certidumbre → análisis de sensibilidad).</em></div>
+</section>
+
+<section>
+  <h2>🇵🇪 ¿Dónde se aplica la IO en el Perú?</h2>
+  <div class="grid2">
+    <div class="card"><span class="ct">⛏️ Minería</span>Planeamiento de mina, despacho óptimo de camiones en tajo abierto, mezcla de minerales (blending) para cumplir leyes de concentrado.</div>
+    <div class="card teal"><span class="ct">🐟 Pesca (anchoveta)</span>Asignación de flota, logística hacia plantas de harina y aceite de pescado, programación de la temporada de pesca.</div>
+    <div class="card ambar"><span class="ct">🌱 Agroindustria</span>Planeamiento de riego (Chavimochic, Olmos), programación de cosecha y transporte de caña, arándano y espárrago.</div>
+    <div class="card"><span class="ct">🚚 Logística y retail</span>Enrutamiento de reparto en Lima, gestión de inventarios, ubicación de almacenes.</div>
+    <div class="card teal"><span class="ct">✈️ Transporte aéreo</span>Asignación y recuperación de tripulaciones e itinerarios (como el caso Continental, aplicado por aerolíneas que operan en el país).</div>
+    <div class="card ambar"><span class="ct">🏥 Sector público y salud</span>Programación de turnos hospitalarios, diseño de campañas de vacunación, optimización presupuestal.</div>
+  </div>
+  <p class="mini">La comunidad internacional se organiza en <b>IFORS</b> e <b>INFORMS</b>; la revista <em>Interfaces</em> publica los estudios ganadores del Premio Franz Edelman.</p>
+</section>
+
+<!-- ================= CONCLUSIONES ================= -->
+<section>
+  <h2>✅ Conclusiones</h2>
+  <ul>
+    <li><span class="numero">1</span>La IO es la aplicación del <b>método científico</b> a la toma de decisiones sobre las operaciones de una organización, con visión de sistema completo.</li>
+    <li><span class="numero">2</span>El análisis matemático es solo una parte del estudio: las <b>seis fases</b> (definición → modelo → solución → validación → preparación → implementación) son igualmente críticas para el éxito.</li>
+    <li><span class="numero">3</span>Un modelo es una <b>idealización</b>: su valor está en predecir correctamente los efectos relativos de las alternativas, no en copiar toda la realidad.</li>
+    <li><span class="numero">4</span>La <b>programación lineal</b> es la técnica más usada de la IO: asigna recursos limitados a actividades que compiten, con función objetivo y restricciones lineales; su solución óptima siempre está en un vértice de la región factible.</li>
+    <li><span class="numero">5</span>Ningún estudio serio termina en la solución óptima: la <b>validación</b> y el <b>análisis de sensibilidad</b> (parámetros sensibles) son indispensables porque los datos son estimaciones del futuro.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>💡 Recomendaciones para el estudiante</h2>
+  <ul>
+    <li>📝 <b>Practica la formulación</b> más que la memorización: traducir un problema real a variables, función objetivo y restricciones es la habilidad central del ingeniero.</li>
+    <li>🧮 Usa el <b>método gráfico</b> para construir intuición, y luego apóyate en software: Excel Solver, LINGO/LINDO, MPL/CPLEX.</li>
+    <li>🔬 Antes de usar PL, <b>verifica los cuatro supuestos</b>: proporcionalidad, aditividad, divisibilidad y certidumbre.</li>
+    <li>📊 Nunca entregues una solución sin <b>análisis de sensibilidad</b>: identifica los parámetros sensibles y recomienda con escenarios.</li>
+    <li>🤝 Trabaja en <b>equipo interdisciplinario</b> e involucra al tomador de decisiones desde la fase 1: sin su apoyo, el modelo no se implementa.</li>
+    <li>🌍 Estudia los <b>casos ganadores del Premio Edelman</b> (revista <em>Interfaces</em>): son el mejor mapa de lo que la IO puede lograr.</li>
+  </ul>
+</section>
+
+<!-- ================= 5 PREGUNTAS ================= -->
+<section class="center-slide" data-background-color="#FEF5E7">
+  <p class="tag amb">Evaluación de la sesión</p>
+  <h1 style="font-size:1.6em">5 preguntas: de fácil a difícil 🚦</h1>
+</section>
+
+<section>
+  <h2>🟢 Pregunta 1 · Fácil</h2>
+  <div class="quiz">
+    <p>¿En qué contexto histórico se originó formalmente la Investigación de Operaciones?</p>
+    <div class="opciones" data-correct="b">
+      <button data-op="a">a) La Revolución Industrial</button>
+      <button data-op="b">b) La Segunda Guerra Mundial</button>
+      <button data-op="c">c) La Guerra Fría</button>
+      <button data-op="d">d) La crisis económica de 1929</button>
+    </div>
+    <div class="feedback">✅ <b>Correcto: b.</b> Las administraciones militares de EE. UU. y Gran Bretaña reunieron científicos para aplicar el método científico a problemas estratégicos y tácticos: nacía la “investigación sobre operaciones (militares)”.</div>
+  </div>
+</section>
+
+<section>
+  <h2>🟢 Pregunta 2 · Fácil-media</h2>
+  <p>Enumera, <b>en orden</b>, las seis fases de un estudio de investigación de operaciones.</p>
+  <button class="btn ver-resp">👁️ Ver respuesta</button>
+  <div class="respuesta">
+    ① Definición del problema de interés y recolección de datos relevantes.<br>
+    ② Formulación de un modelo matemático que represente el problema.<br>
+    ③ Desarrollo de un procedimiento basado en computadora para derivar una solución.<br>
+    ④ Prueba del modelo y mejoramiento (validación).<br>
+    ⑤ Preparación para la aplicación del modelo prescrita por la administración.<br>
+    ⑥ Implementación.
+  </div>
+</section>
+
+<section>
+  <h2>🟡 Pregunta 3 · Media</h2>
+  <div class="quiz">
+    <p>El concepto de “satisfacer” (buscar una solución suficientemente buena en lugar de la óptima) fue introducido por:</p>
+    <div class="opciones" data-correct="b">
+      <button data-op="a">a) George Dantzig</button>
+      <button data-op="b">b) Herbert Simon</button>
+      <button data-op="c">c) Samuel Eilon</button>
+      <button data-op="d">d) Frederick Taylor</button>
+    </div>
+    <div class="feedback">✅ <b>Correcto: b.</b> Herbert Simon, Premio Nobel de Economía, acuñó el término combinando “satisfacer” y “optimizar”. Dantzig creó el método símplex y Eilon aportó la frase “optimizar es la ciencia de lo absoluto; satisfacer es el arte de lo factible”.</div>
+  </div>
+</section>
+
+<section>
+  <h2>🟡 Pregunta 4 · Media-difícil</h2>
+  <div class="quiz">
+    <p>En el modelo de Wyndor (Max \(Z=3x_1+5x_2\), con \(x_1\le4\), \(2x_2\le12\), \(3x_1+2x_2\le18\)), si la solución óptima es \((2,6)\), ¿qué restricciones están <b>activas</b> (holgura cero)?</p>
+    <div class="opciones" data-correct="b">
+      <button data-op="a">a) \(x_1\le4\) y \(2x_2\le12\)</button>
+      <button data-op="b">b) \(2x_2\le12\) y \(3x_1+2x_2\le18\)</button>
+      <button data-op="c">c) \(x_1\le4\) y \(3x_1+2x_2\le18\)</button>
+      <button data-op="d">d) Ninguna</button>
+    </div>
+    <div class="feedback">✅ <b>Correcto: b.</b> Verificación: \(2(6)=12\) ✔ y \(3(2)+2(6)=18\) ✔, ambas con holgura cero. En cambio \(x_1=2<4\): la planta 1 tiene holgura de 2 horas. ¡Compruébalo en el laboratorio!</div>
+  </div>
+</section>
+
+<section>
+  <h2>🔴 Pregunta 5 · Difícil</h2>
+  <p>“Optimizar es la ciencia de lo absoluto; satisfacer es el arte de lo factible” (Samuel Eilon).</p>
+  <p class="small">Explica esta frase y argumenta, con un ejemplo, por qué una <b>solución óptima del modelo</b> puede no ser la mejor decisión para el problema real. ¿Qué fases del estudio de IO protegen contra ese riesgo?</p>
+  <button class="btn ver-resp">👁️ Ver respuesta modelo</button>
+  <div class="respuesta">
+    La solución óptima lo es <b>solo respecto del modelo</b>, que es una idealización con parámetros estimados e incertidumbre. Ejemplo: si el modelo de Wyndor no incluyó un costo fijo de arranque (violación de proporcionalidad) o si la ganancia real de las ventanas resulta menor (violación de certidumbre), el óptimo (2,6) puede dejar de serlo en la realidad. Además, el tomador de decisiones considera factores intangibles (imagen, clima laboral, riesgo) que el modelo no captura. Por eso: <b>Fase 4 (validación)</b> con pruebas retrospectivas y datos nuevos, y <b>Fase 3 (análisis posóptimo/sensibilidad)</b> para identificar parámetros sensibles y construir escenarios. Cuando optimizar es demasiado costoso o lento, es racional <b>satisfacer</b> con heurísticas: la meta del estudio es mejorar la toma de decisiones, no la perfección matemática.
+  </div>
+</section>
+
+<!-- ================= TAREA Y BIBLIOGRAFÍA ================= -->
+<section>
+  <h2>📚 Trabajo domiciliario y referencias</h2>
+  <div class="cols">
+    <div class="card"><span class="ct">📄 Tarea (entregable)</span>Resolver la ficha <b>“Ejercicios_Capitulo2_IO”</b>: 10 ejercicios sobre el enfoque de modelado (conceptos, formulación y análisis). Calificación vigesimal (20 puntos). El solucionario es material exclusivo del docente.</div>
+    <div class="card teal"><span class="ct">📖 Bibliografía</span>
+      <ul class="small">
+        <li>Hillier, F. &amp; Hillier, G. <em>Introducción a la Investigación de Operaciones</em>, 9ª ed., McGraw-Hill. Caps. 1–3.</li>
+        <li>Taha, H. <em>Investigación de Operaciones</em>, Pearson.</li>
+        <li>Winston, W. <em>Investigación de Operaciones: aplicaciones y algoritmos</em>.</li>
+        <li>Revista <em>Interfaces</em> (INFORMS): casos ganadores del Premio Edelman.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card ambar"><span class="ct">🧰 Software que usaremos en el curso</span>Excel Solver / Premium Solver · LINGO/LINDO · MPL/CPLEX · OR Tutor e IOR Tutorial (material del libro).</div>
+</section>
+
+<section class="center-slide">
+  <h1 style="font-size:2.2em">¡Gracias! 🎓</h1>
+  <h3>Ing. Verónica Núñez Butrón</h3>
+  <div class="prof-card">“Optimizar es la ciencia de lo absoluto;<br>satisfacer es el arte de lo factible”. — Samuel Eilon</div>
+  <p class="mini" style="margin-top:16px">Próxima sesión: el método símplex, paso a paso. ¡Trae tu laptop con Excel!</p>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+Reveal.initialize({hash:true,width:1280,height:800,margin:0.03,transition:'slide',slideNumber:'c/t'});
+renderMathInElement(document.body,{delimiters:[
+ {left:"$$",right:"$$",display:true},
+ {left:"\\[",right:"\\]",display:true},
+ {left:"$",right:"$",display:false},
+ {left:"\\(",right:"\\)",display:false}],throwOnError:false});
+
+/* ================= QUIZZES Y RESPUESTAS ================= */
+document.querySelectorAll('.quiz').forEach(qz=>{
+  const ops=qz.querySelector('.opciones'); if(!ops)return;
+  const correct=ops.dataset.correct;
+  ops.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      if(qz.dataset.done)return; qz.dataset.done='1';
+      if(b.dataset.op===correct){b.classList.add('correcta');}
+      else{b.classList.add('incorrecta');const ok=ops.querySelector('[data-op="'+correct+'"]');if(ok)ok.classList.add('correcta');}
+      const fb=qz.querySelector('.feedback'); if(fb)fb.classList.add('visible');
+    });
+  });
+});
+document.querySelectorAll('.ver-resp').forEach(btn=>{
+  btn.addEventListener('click',()=>{const r=btn.parentElement.querySelector('.respuesta');if(r)r.classList.toggle('visible');});
+});
+
+/* ================= JUEGO: ORDENAR FASES ================= */
+const FASES=['Definir el problema y recolectar datos','Formular el modelo matemático','Obtener soluciones a partir del modelo','Probar y mejorar el modelo (validación)','Preparar el sistema para aplicar el modelo','Implementar y dar seguimiento'];
+let posOrden=0,errOrden=0;
+function initOrden(){
+  posOrden=0;errOrden=0;
+  const idx=[0,1,2,3,4,5];
+  do{for(let i=idx.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]];}}while(idx.every((v,i)=>v===i));
+  const banco=document.getElementById('banco-fases');banco.innerHTML='';
+  idx.forEach(i=>{const b=document.createElement('button');b.textContent=FASES[i];b.dataset.i=i;b.onclick=()=>clicFase(b);banco.appendChild(b);});
+  document.getElementById('secuencia-fases').innerHTML='';
+  const m=document.getElementById('orden-msg');m.textContent='Haz clic en las fases en el orden correcto (1 → 6).';m.style.color='#5D6D7E';
+  document.getElementById('orden-err').textContent='Errores: 0';
+}
+function clicFase(b){
+  const i=+b.dataset.i,m=document.getElementById('orden-msg');
+  if(i===posOrden){
+    b.classList.add('usada');
+    const li=document.createElement('li');li.textContent=FASES[i];
+    document.getElementById('secuencia-fases').appendChild(li);
+    posOrden++;
+    if(posOrden===6){m.textContent='🎉 ¡Excelente! Completaste la secuencia con '+errOrden+' error(es).';m.style.color='#117A65';}
+    else m.textContent='¡Bien! Vas '+posOrden+'/6.';
+  }else{
+    errOrden++;document.getElementById('orden-err').textContent='Errores: '+errOrden;
+    b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),450);
+  }
+}
+initOrden();
+
+/* ================= LABORATORIO WYNDOR ================= */
+const LX=10,LY=14,PW=660,PH=560,PAD=54;
+const sx=x=>PAD+x*(PW-2*PAD)/LX, sy=y=>PH-PAD-y*(PH-2*PAD)/LY;
+const $id=i=>document.getElementById(i);
+function mk(n,a){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function leer(){return{c1:+$id('sl-c1').value,c2:+$id('sl-c2').value,b1:+$id('sl-b1').value,b2:+$id('sl-b2').value,b3:+$id('sl-b3').value};}
+function fact(x,y,p){return x>=-1e-7&&y>=-1e-7&&x<=p.b1+1e-7&&2*y<=p.b2+1e-7&&3*x+2*y<=p.b3+1e-7;}
+function hull(pts){
+  pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(pts.length<3)return pts;
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const lo=[];for(const q of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=1e-9)lo.pop();lo.push(q);}
+  const up=[];for(const q of pts.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=1e-9)up.pop();up.push(q);}
+  return lo.slice(0,-1).concat(up.slice(0,-1));
+}
+function caja(x0,y0,dx,dy){
+  const out=[],add=t=>{const X=x0+t*dx,Y=y0+t*dy;if(X>=-1e-6&&X<=LX+1e-6&&Y>=-1e-6&&Y<=LY+1e-6)out.push([Math.min(Math.max(X,0),LX),Math.min(Math.max(Y,0),LY)]);};
+  if(Math.abs(dx)>1e-12){add((0-x0)/dx);add((LX-x0)/dx);}
+  if(Math.abs(dy)>1e-12){add((0-y0)/dy);add((LY-y0)/dy);}
+  const un=[];for(const q of out){if(!un.some(r=>Math.abs(r[0]-q[0])<1e-4&&Math.abs(r[1]-q[1])<1e-4))un.push(q);}return un;
+}
+function dibujar(){
+  const p=leer();
+  $id('v-c1').textContent=p.c1;$id('v-c2').textContent=p.c2;$id('v-b1').textContent=p.b1;$id('v-b2').textContent=p.b2;$id('v-b3').textContent=p.b3;
+  const svg=$id('wyndor-svg');svg.innerHTML='';
+  for(let i=0;i<=LX;i++){svg.appendChild(mk('line',{x1:sx(i),y1:sy(0),x2:sx(i),y2:sy(LY),stroke:'#EAECEE'}));if(i%2===0){const t=mk('text',{x:sx(i),y:sy(0)+20,'font-size':13,fill:'#85929E','text-anchor':'middle'});t.textContent=i;svg.appendChild(t);}}
+  for(let j=0;j<=LY;j+=2){svg.appendChild(mk('line',{x1:sx(0),y1:sy(j),x2:sx(LX),y2:sy(j),stroke:'#EAECEE'}));const t=mk('text',{x:sx(0)-8,y:sy(j)+5,'font-size':13,fill:'#85929E','text-anchor':'end'});t.textContent=j;svg.appendChild(t);}
+  svg.appendChild(mk('line',{x1:sx(0),y1:sy(0),x2:sx(LX),y2:sy(0),stroke:'#5D6D7E','stroke-width':2}));
+  svg.appendChild(mk('line',{x1:sx(0),y1:sy(0),x2:sx(0),y2:sy(LY),stroke:'#5D6D7E','stroke-width':2}));
+  const lx=mk('text',{x:sx(LX)-4,y:sy(0)-10,'font-size':14,fill:'#5D6D7E','text-anchor':'end','font-weight':'bold'});lx.textContent='x₁ (lotes de puertas)';svg.appendChild(lx);
+  const ly2=mk('text',{x:sx(0)+8,y:sy(LY)+16,'font-size':14,fill:'#5D6D7E','font-weight':'bold'});ly2.textContent='x₂ (lotes de ventanas)';svg.appendChild(ly2);
+  svg.appendChild(mk('line',{x1:sx(p.b1),y1:sy(0),x2:sx(p.b1),y2:sy(LY),stroke:'#E67E22','stroke-width':2.5}));
+  svg.appendChild(mk('line',{x1:sx(0),y1:sy(p.b2/2),x2:sx(LX),y2:sy(p.b2/2),stroke:'#8E44AD','stroke-width':2.5}));
+  const p3=caja(p.b3/3,0,2,-3);
+  if(p3.length>=2)svg.appendChild(mk('line',{x1:sx(p3[0][0]),y1:sy(p3[0][1]),x2:sx(p3[1][0]),y2:sy(p3[1][1]),stroke:'#2E86C1','stroke-width':2.5}));
+  const lin=[[1,0,p.b1],[0,2,p.b2],[3,2,p.b3],[1,0,0],[0,1,0]],cand=[];
+  for(let i=0;i<lin.length;i++)for(let j=i+1;j<lin.length;j++){
+    const a1=lin[i][0],b1_=lin[i][1],c1_=lin[i][2],a2=lin[j][0],b2_=lin[j][1],c2_=lin[j][2];
+    const det=a1*b2_-a2*b1_;if(Math.abs(det)<1e-12)continue;
+    const x=(c1_*b2_-c2_*b1_)/det,y=(a1*c2_-a2*c1_)/det;
+    if(fact(x,y,p)&&x<=LX+1e-6&&y<=LY+1e-6)cand.push([x,y]);
+  }
+  const un=[];for(const q of cand){if(!un.some(r=>Math.abs(r[0]-q[0])<1e-5&&Math.abs(r[1]-q[1])<1e-5))un.push(q);}
+  const H=hull(un);
+  if(H.length>=3){svg.appendChild(mk('path',{d:'M'+H.map(q=>sx(q[0])+','+sy(q[1])).join('L')+'Z',fill:'rgba(23,165,137,.16)',stroke:'#17A589','stroke-width':2}));}
+  let best=H[0]||[0,0],zv=-Infinity;
+  for(const q of H){const z=p.c1*q[0]+p.c2*q[1];if(z>zv+1e-9){zv=z;best=q;}}
+  if(p.c1>0||p.c2>0){const po=caja(best[0],best[1],p.c2,-p.c1);if(po.length>=2)svg.appendChild(mk('line',{x1:sx(po[0][0]),y1:sy(po[0][1]),x2:sx(po[1][0]),y2:sy(po[1][1]),stroke:'#F39C12','stroke-width':2.5,'stroke-dasharray':'9 6'}));}
+  for(const q of H){svg.appendChild(mk('circle',{cx:sx(q[0]),cy:sy(q[1]),r:5,fill:'#fff',stroke:'#1B4F72','stroke-width':2}));}
+  svg.appendChild(mk('circle',{cx:sx(best[0]),cy:sy(best[1]),r:9,fill:'#E74C3C',stroke:'#fff','stroke-width':2}));
+  const lb=mk('text',{x:sx(best[0])+13,y:sy(best[1])-11,'font-size':16,fill:'#C0392B','font-weight':'bold'});lb.textContent='Óptimo ('+best[0].toFixed(1)+', '+best[1].toFixed(1)+')';svg.appendChild(lb);
+  const u1=best[0],u2=2*best[1],u3=3*best[0]+2*best[1];
+  const fila=(n,u,b)=>'<tr><td>'+n+'</td><td>'+u.toFixed(1)+'</td><td>'+b+'</td><td>'+(b-u).toFixed(1)+'</td><td>'+(Math.abs(b-u)<1e-6?'<span class="activa">Activa</span>':'<span class="holgada">Con holgura</span>')+'</td></tr>';
+  $id('res-sol').innerHTML='x₁ = <b>'+best[0].toFixed(2)+'</b> · x₂ = <b>'+best[1].toFixed(2)+'</b> lotes/semana';
+  $id('res-z').innerHTML='Z = <b>$'+zv.toFixed(1)+' mil</b>/semana';
+  $id('res-tabla').innerHTML='<tr><th>Planta</th><th>Usadas</th><th>Disp.</th><th>Holgura</th><th>Estado</th></tr>'+fila(1,u1,p.b1)+fila(2,u2,p.b2)+fila(3,u3,p.b3);
+}
+['sl-c1','sl-c2','sl-b1','sl-b2','sl-b3'].forEach(i=>$id(i).addEventListener('input',dibujar));
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.preset.split(',');
+  $id('sl-c1').value=v[0];$id('sl-c2').value=v[1];$id('sl-b1').value=v[2];$id('sl-b2').value=v[3];$id('sl-b3').value=v[4];dibujar();
+}));
+dibujar();
+</script>
+</body>
+</html>
